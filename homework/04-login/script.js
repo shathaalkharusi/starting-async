@@ -28,3 +28,14 @@ function login(password) {
 const password = "wrong";
 
 // your code
+
+login(password)
+  .then((value) => {
+    console.log(value);
+  })
+  .catch((error) => {
+    console.log(`Error: ${error.message}`);
+  })
+  .finally(() => {
+    console.log("Request finished");
+  });

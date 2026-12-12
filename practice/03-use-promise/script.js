@@ -16,3 +16,10 @@ function loadUser() {
 }
 
 // your code
+console.log("Loading...");
+
+loadUser()
+  .then((user) => {
+    console.log("User: " + user.name);
+  });
+

@@ -15,3 +15,10 @@ function getNumber() {
 }
 
 // your code
+getNumber()
+.then((number)=> number *2)
+.then((number) => number + 1)
+.then((number)=>{
+  console.log("Result: " + number);
+});
+  

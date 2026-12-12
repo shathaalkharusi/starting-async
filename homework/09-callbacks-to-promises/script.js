@@ -10,18 +10,25 @@
 // User: Aisha
 // Orders: Keyboard, Mouse
 
-function loadUser(callback) {
-  setTimeout(() => callback({ id: 1, name: "Aisha" }), 200);
+
+function loadUser() {
+  return new Promise((resolve) => {
+    setTimeout(() => resolve({ id: 1, name: "Aisha" }), 200);
+  });
 }
 
-function loadOrders(user, callback) {
-  setTimeout(() => callback(["Keyboard", "Mouse"]), 200);
+function loadOrders(user) {
+  return new Promise((resolve) => {
+    setTimeout(() => resolve(["Keyboard", "Mouse"]), 200);
+  });
 }
 
-loadUser((user) => {
-  console.log("User: " + user.name);
-
-  loadOrders(user, (orders) => {
+loadUser()
+  .then((user) => {
+    console.log(`User: ${user.name}`);
+    return loadOrders(user);
+  })
+  .then((orders) => {
     console.log("Orders: " + orders.join(", "));
   });
-});
+

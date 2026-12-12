@@ -13,3 +13,21 @@ const keyboard = { name: "Keyboard", inStock: true };
 const mouse = { name: "Mouse", inStock: false };
 
 // your code
+function buyProduct(product){
+    return new Promise((resolve, reject)=> {
+        setTimeout(()=> {
+            if(product.inStock){
+                resolve(`Bought ${product.name}`);
+            }else{
+                reject(new Error(`${product.name } is out of stock`));
+            }
+        }, 100);
+    })
+}
+buyProduct(keyboard)
+.then(value => console.log(value))
+.catch(error => console.log("Error: " + error.message));
+
+buyProduct(mouse)
+.then(value => console.log(value))
+.catch(error => console.log("Error: " + error.message));
